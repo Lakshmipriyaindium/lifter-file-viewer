@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import StatusBadge from './shared/StatusBadge';
+import StatusBadge from '../../shared/StatusBadge';
 import { getStatusStyle } from '../constants';
 import { normalizeRecommendations } from '../utils';
 import type { ChecklistItem } from '../types';

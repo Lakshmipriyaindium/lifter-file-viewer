@@ -1,8 +1,12 @@
 import React from 'react';
-import { cn } from '../../../../lib/utils';
-import { getStatusStyle } from '../../constants';
+import { cn } from '../../lib/utils';
+import { getStatusStyle } from './statusStyles';
 
-interface Props { status?: string; label?: string; className?: string }
+interface Props {
+  status?: string;
+  label?: string;
+  className?: string;
+}
 
 const StatusBadge: React.FC<Props> = ({ status, label, className }) => {
   const s = getStatusStyle(status);

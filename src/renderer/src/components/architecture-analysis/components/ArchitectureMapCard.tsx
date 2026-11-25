@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import SectionCard from './shared/SectionCard';
+import SectionCard from '../../shared/SectionCard';
 import MermaidViewer from '../../MermaidViewer';
 import { DIAGRAM_HEIGHT } from '../constants';
 import { sanitizeMermaid } from '../utils';

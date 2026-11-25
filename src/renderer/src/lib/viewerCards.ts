@@ -204,5 +204,15 @@ export const VIEWER_CARDS: ViewerCardConfig[] = [
     mode: 'cross_repo',
     accept: '.json',
     buttonText: 'Select JSON File'
+  },
+  {
+    id: 'wcag_accessibility_compliance',
+    category: 'functional_analysis',
+    title: 'WCAG Accessibility Compliance',
+    icon: '♿',
+    description: 'Audit web accessibility compliance against WCAG 2.1 (A, AA, AAA) guidelines and POUR principles.',
+    mode: 'wcag_accessibility_compliance',
+    accept: '.json',
+    buttonText: 'Select JSON File'
   }
 ];

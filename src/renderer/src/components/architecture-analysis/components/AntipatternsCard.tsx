@@ -1,6 +1,6 @@
 import React from 'react';
-import SectionCard from './shared/SectionCard';
-import StatusBadge from './shared/StatusBadge';
+import SectionCard from '../../shared/SectionCard';
+import StatusBadge from '../../shared/StatusBadge';
 import { capitalize } from '../utils';
 import type { Antipattern } from '../types';
 
