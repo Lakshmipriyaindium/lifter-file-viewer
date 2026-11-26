@@ -207,7 +207,7 @@ export const VIEWER_CARDS: ViewerCardConfig[] = [
   },
   {
     id: 'wcag_accessibility_compliance',
-    category: 'functional_analysis',
+    category: 'system_assessment',
     title: 'WCAG Accessibility Compliance',
     icon: '♿',
     description: 'Audit web accessibility compliance against WCAG 2.1 (A, AA, AAA) guidelines and POUR principles.',
