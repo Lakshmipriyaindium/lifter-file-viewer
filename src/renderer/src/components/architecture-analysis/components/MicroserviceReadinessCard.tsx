@@ -1,6 +1,6 @@
 import React from 'react';
-import SectionCard from './shared/SectionCard';
-import ProgressBar from './shared/ProgressBar';
+import SectionCard from '../../shared/SectionCard';
+import ProgressBar from '../../shared/ProgressBar';
 import { READINESS_SCROLL_MAX_H } from '../constants';
 import { scoreTone, toPct } from '../utils';
 import type { ReadinessDimension } from '../types';

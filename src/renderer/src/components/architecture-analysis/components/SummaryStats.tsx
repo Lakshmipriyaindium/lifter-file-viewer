@@ -1,5 +1,5 @@
 import React from 'react';
-import StatCard from './shared/StatCard';
+import StatCard from '../../shared/StatCard';
 import type { StatCardProps } from '../types';
 
 const SummaryStats: React.FC<{ stats: StatCardProps[] }> = ({ stats }) => (

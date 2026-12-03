@@ -1,6 +1,6 @@
 import React from 'react';
-import StatCard from './shared/StatCard';
-import ArcGauge from './shared/ArcGauge';
+import StatCard from '../../shared/StatCard';
+import ArcGauge from '../../shared/ArcGauge';
 import type { StatCardProps } from '../types';
 
 interface Props { stats: StatCardProps[]; cohesion: number }

@@ -1,6 +1,9 @@
 import React from 'react';
 
-interface Props { value: number; size?: number }
+interface Props {
+  value: number;
+  size?: number;
+}
 
 const ArcGauge: React.FC<Props> = ({ value, size = 120 }) => {
   const pct = Math.min(100, Math.max(0, value || 0));

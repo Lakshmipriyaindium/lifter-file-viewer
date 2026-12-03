@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import SectionCard from './shared/SectionCard';
+import SectionCard from '../../shared/SectionCard';
 import ChecklistItemCard from './ChecklistItemCard';
 import { CHECKLIST_FILTERS, CHECKLIST_PREVIEW_COUNT } from '../constants';
 import { countChecklistByStatus, filterChecklist } from '../utils';
