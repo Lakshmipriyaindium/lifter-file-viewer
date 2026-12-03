@@ -26,6 +26,7 @@ import CloudReadinessViewer from './components/cloud/CloudReadinessViewer';
 import C4ArchitectureExplorer from './components/c4-architecture/C4ArchitectureExplorer';
 import ArchitectureAnalysisViewer from './components/architecture-analysis/ArchitectureAnalysisViewer';
 import WcagAccessibilityViewer from './components/wcag-accessibility/WcagAccessibilityViewer';
+import GdprComplianceViewer from './components/gdpr-compliance/GdprComplianceViewer';
 import { VIEWER_CARDS, ViewerCategory } from './lib/viewerCards';
 import ViewerCard from './components/ViewerCard';
 // ──────────────────────────────────────────────
@@ -140,7 +141,7 @@ function App() {
   const [rawText, setRawText] = useState<string>('');
   const [error, setError] = useState('');
   const [mode, setMode] = useState<
-    'mermaid' | 'plantuml' | 'total_analysis' | 'business_rules' | 'd3_graph' | 'd3_graph_v2' | 'client_customizations' | 'customizations_by_node' | 'kg' | 'user_stories' | 'business_process_flow' | 'consolidated_analysis' | 'legacy_consolidated_analysis' | 'consolidated_business_reports' | 'business_terms' | 'module_analysis' | 'consolidated_project_inventory' | 'project_analysis_result' | 'API-report' | 'capability_model' | 'cross_repo' | 'cloud' | 'hierarchical_features' | 'c4_architecture' | 'architecture_analysis' | 'wcag_accessibility_compliance' | null
+    'mermaid' | 'plantuml' | 'total_analysis' | 'business_rules' | 'd3_graph' | 'd3_graph_v2' | 'client_customizations' | 'customizations_by_node' | 'kg' | 'user_stories' | 'business_process_flow' | 'consolidated_analysis' | 'legacy_consolidated_analysis' | 'consolidated_business_reports' | 'business_terms' | 'module_analysis' | 'consolidated_project_inventory' | 'project_analysis_result' | 'API-report' | 'capability_model' | 'cross_repo' | 'cloud' | 'hierarchical_features' | 'c4_architecture' | 'architecture_analysis' | 'wcag_accessibility_compliance' | 'gdpr_data_protection_compliance' | null
   >(null);
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>, selectedMode: string) => {
@@ -177,7 +178,7 @@ function App() {
         );
       }
 
-      const jsonModes = ['total_analysis', 'hierarchical_features', 'business_rules', 'd3_graph', 'd3_graph_v2', 'client_customizations', 'customizations_by_node', 'kg', 'user_stories', 'business_process_flow', 'consolidated_analysis', 'consolidated_business_reports', 'business_terms', 'module_analysis', 'consolidated_project_inventory', 'project_analysis_result', 'API-report', 'capability_model', 'cross_repo', 'cloud', 'c4_architecture', 'architecture_analysis', 'wcag_accessibility_compliance'];
+      const jsonModes = ['total_analysis', 'hierarchical_features', 'business_rules', 'd3_graph', 'd3_graph_v2', 'client_customizations', 'customizations_by_node', 'kg', 'user_stories', 'business_process_flow', 'consolidated_analysis', 'consolidated_business_reports', 'business_terms', 'module_analysis', 'consolidated_project_inventory', 'project_analysis_result', 'API-report', 'capability_model', 'cross_repo', 'cloud', 'c4_architecture', 'architecture_analysis', 'wcag_accessibility_compliance', 'gdpr_data_protection_compliance'];
       if (jsonModes.includes(actualMode)) {
         const parsedData = JSON.parse(text); // throws if invalid JSON
         setData(parsedData);
@@ -506,6 +507,17 @@ function App() {
         <ViewerHeader onBack={resetApp} />
         <ErrorBoundary onReset={resetApp}>
           <WcagAccessibilityViewer data={data} />
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
+  if (mode === 'gdpr_data_protection_compliance' && data) {
+    return (
+      <div className="w-full min-h-screen bg-gray-50">
+        <ViewerHeader onBack={resetApp} />
+        <ErrorBoundary onReset={resetApp}>
+          <GdprComplianceViewer data={data} />
         </ErrorBoundary>
       </div>
     );

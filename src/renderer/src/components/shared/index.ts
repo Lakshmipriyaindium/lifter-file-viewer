@@ -4,5 +4,7 @@ export { default as ProgressBar } from './ProgressBar';
 export { default as SectionCard } from './SectionCard';
 export { default as StatCard } from './StatCard';
 export { default as StatusBadge } from './StatusBadge';
+export { FilterPills } from './FilterPills';
+export type { FilterPillsProps, FilterPillOption } from './FilterPills';
 export * from './statusStyles';
 export * from './types';
