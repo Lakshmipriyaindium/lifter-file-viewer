@@ -10,7 +10,7 @@ import {
   LEVEL_BADGE_FALLBACK_CLASS,
 } from '../constants';
 import type { EvaluatedCriterion, StatusFilter, LevelFilter } from '../types';
-import { FilterPills } from './FilterPills';
+import { FilterPills } from '../../shared/FilterPills';
 import Pagination from './Pagination';
 import StatusLabel from './StatusLabel';
 

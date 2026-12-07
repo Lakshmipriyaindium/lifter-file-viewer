@@ -117,6 +117,7 @@ const CHART_RULES: ChartRule[] = [
   { mode: 'wcag_accessibility_compliance', require: ['wcag'] },
   { mode: 'wcag_accessibility_compliance', require: ['accessibility'] },
   { mode: 'wcag_accessibility_compliance', require: ['audit', 'report'] },
+  { mode: 'gdpr_data_protection_compliance', require: ['gdpr'] },
 ];
 
 export const determineChartType = (fileName: string, content: string): string | null => {
@@ -182,6 +183,10 @@ export const determineChartType = (fileName: string, content: string): string | 
         // WCAG Accessibility Compliance fallback
         if (data.reportMetadata && data.pourBreakdown) {
           return 'wcag_accessibility_compliance';
+        }
+        // GDPR Data Protection Compliance fallback
+        if (typeof data.overall_score === 'number' && Array.isArray(data.results) && Array.isArray(data.dataSubjectRights)) {
+          return 'gdpr_data_protection_compliance';
         }
         // Capability Model fallback
         if (Array.isArray(data) && data.length > 0 && data[0].l2Capabilities) {
