@@ -1,6 +1,9 @@
 import React from 'react';
 
-interface Props { label: string; value: string }
+interface Props {
+  label: string;
+  value: string;
+}
 
 const KeyValueRow: React.FC<Props> = ({ label, value }) => (
   <div className="flex items-baseline justify-between gap-4 py-2 border-b border-gray-100 last:border-0 text-sm">

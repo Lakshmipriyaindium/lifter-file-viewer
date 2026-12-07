@@ -50,12 +50,7 @@ export interface ArchitectureReport {
   checklist_items: ChecklistItem[];
 }
 
-export interface StatCardProps {
-  label: string;
-  value: string | number;
-  caption: string;
-  valueClassName?: string;
-}
+export type { StatCardProps } from '../shared/types';
 
 export interface NormalizedRecommendation { title: string; description: string }
 

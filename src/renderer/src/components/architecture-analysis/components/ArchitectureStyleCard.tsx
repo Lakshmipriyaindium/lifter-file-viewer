@@ -1,6 +1,6 @@
 import React from 'react';
-import SectionCard from './shared/SectionCard';
-import KeyValueRow from './shared/KeyValueRow';
+import SectionCard from '../../shared/SectionCard';
+import KeyValueRow from '../../shared/KeyValueRow';
 import { toPct } from '../utils';
 
 interface Props {

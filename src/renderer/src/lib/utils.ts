@@ -114,6 +114,9 @@ const CHART_RULES: ChartRule[] = [
   { mode: 'capability_model', require: ['taxonomy'] },
   { mode: 'capability_model', require: ['l1', 'l2', 'l3'] },
   { mode: 'cross_repo', require: ['cross'] },
+  { mode: 'wcag_accessibility_compliance', require: ['wcag'] },
+  { mode: 'wcag_accessibility_compliance', require: ['accessibility'] },
+  { mode: 'wcag_accessibility_compliance', require: ['audit', 'report'] },
 ];
 
 export const determineChartType = (fileName: string, content: string): string | null => {
@@ -175,6 +178,10 @@ export const determineChartType = (fileName: string, content: string): string | 
         // Cloud Readiness fallback
         if (typeof data.overall_score === 'number' && Array.isArray(data.dimensions) && typeof data.recommended_strategy === 'string') {
           return 'cloud';
+        }
+        // WCAG Accessibility Compliance fallback
+        if (data.reportMetadata && data.pourBreakdown) {
+          return 'wcag_accessibility_compliance';
         }
         // Capability Model fallback
         if (Array.isArray(data) && data.length > 0 && data[0].l2Capabilities) {
