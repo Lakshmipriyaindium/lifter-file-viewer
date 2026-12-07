@@ -214,5 +214,15 @@ export const VIEWER_CARDS: ViewerCardConfig[] = [
     mode: 'wcag_accessibility_compliance',
     accept: '.json',
     buttonText: 'Select JSON File'
+  },
+  {
+    id: 'gdpr_data_protection_compliance',
+    category: 'system_assessment',
+    title: 'GDPR Data Protection Compliance',
+    icon: '🛡️',
+    description: 'Visualize GDPR compliance reports — article scores, data subject rights, and open compliance issues.',
+    mode: 'gdpr_data_protection_compliance',
+    accept: '.json',
+    buttonText: 'Select JSON File'
   }
 ];

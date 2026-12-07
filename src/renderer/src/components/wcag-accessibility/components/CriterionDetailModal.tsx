@@ -12,7 +12,7 @@ import { cn } from '../../../lib/utils';
 import { formatFilePath } from '../utils';
 import { EVIDENCE_FILTERS, EVIDENCE_PAGE_SIZE } from '../constants';
 import type { EvaluatedCriterion, WcagEvidenceItem, EvidenceFilter } from '../types';
-import { FilterPills } from './FilterPills';
+import { FilterPills } from '../../shared/FilterPills';
 import Pagination from './Pagination';
 import StatusLabel from './StatusLabel';
 

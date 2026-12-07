@@ -32,6 +32,7 @@ import BusinessMetricsAnalysis from './business-metrics/BusinessMetricsAnalysis'
 import ConsolidatedBusinessReport from './consolidated-business/ConsolidatedBusinessReport';
 import ArchitectureAnalysisViewer from './architecture-analysis/ArchitectureAnalysisViewer';
 import WcagAccessibilityViewer from './wcag-accessibility/WcagAccessibilityViewer';
+import GdprComplianceViewer from './gdpr-compliance/GdprComplianceViewer';
 
 interface ChartEBProps {
   onOpenInEditor: () => void;
@@ -380,6 +381,7 @@ export default function FolderViewer({ onBack }: { onBack: () => void }) {
       if (mode === 'c4_architecture') return <C4ArchitectureExplorer data={data} />;
       if (mode === 'architecture_analysis') return <ArchitectureAnalysisViewer data={data} />;
       if (mode === 'wcag_accessibility_compliance') return <WcagAccessibilityViewer data={data} />;
+      if (mode === 'gdpr_data_protection_compliance') return <GdprComplianceViewer data={data} />;
 
       return (
         <div className="flex flex-col items-center justify-center h-full text-gray-500 p-8 text-center">
